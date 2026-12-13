@@ -1,0 +1,29 @@
+# Führt bei jedem Push und Pull Request automatisch die Backend-Tests aus.
+name: Backend Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: Java 25 installieren
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Tests ausführen
+        run: |
+          chmod +x gradlew
+          ./gradlew test

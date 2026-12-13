@@ -20,6 +20,11 @@ Nutzer*innen können Rezepte ansehen, hinzufügen und löschen. Geplant sind au�
 - Entity-Klasse: Recipe
 - GET-Route: /recipes
 
+### Tests & CI
+- Tests mit JUnit 5 und MockMvc: `src/test/java/com/example/demo/RecipeControllerTest.java`
+- Tests lokal ausführen: `./gradlew test`
+- GitHub Actions (`.github/workflows/backend-tests.yml`) führt die Tests bei jedem Push und Pull Request auf `main` automatisch aus.
+
 ## English
 
 ### Project Description
@@ -35,3 +40,8 @@ Users can view, add and delete recipes. User accounts and ratings are also plann
 ### Milestone 1 (M1)
 - Entity class: Recipe
 - GET route: /recipes
+
+### Tests & CI
+- Tests with JUnit 5 and MockMvc: `src/test/java/com/example/demo/RecipeControllerTest.java`
+- Run tests locally: `./gradlew test`
+- GitHub Actions (`.github/workflows/backend-tests.yml`) runs the tests automatically on every push and pull request to `main`.
