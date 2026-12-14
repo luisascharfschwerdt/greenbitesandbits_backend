@@ -14,6 +14,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -96,5 +97,25 @@ class RecipeControllerTest {
                 .andExpect(status().isBadRequest());
 
         verify(recipeRepository, never()).save(any(Recipe.class));
+    }
+
+    @Test
+    void deleteRecipeRemovesItAndReturnsNoContent() throws Exception {
+        when(recipeRepository.existsById(7L)).thenReturn(true);
+
+        mockMvc.perform(delete("/recipes/7"))
+                .andExpect(status().isNoContent());
+
+        verify(recipeRepository).deleteById(7L);
+    }
+
+    @Test
+    void deleteUnknownRecipeReturnsNotFound() throws Exception {
+        when(recipeRepository.existsById(99L)).thenReturn(false);
+
+        mockMvc.perform(delete("/recipes/99"))
+                .andExpect(status().isNotFound());
+
+        verify(recipeRepository, never()).deleteById(any());
     }
 }
